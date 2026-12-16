@@ -4,8 +4,7 @@ use FindBin qw($RealBin);
 
 $beta_col=""; $se_col=""; $Z_col=""; $pval_col=""; $OR_col=""; $myN=0; $N_col="";
 
-GetOptions ("filein=s" => \$FILEIN, "fileout=s" => \$FILEOUT, "chr=i" => \$chr_col, "pos=i" => \$pos_col, "rs=i" => \$rs_col, "A1=i" => \$A1_col, "A2=i" => \$A2_col, "beta=i" => \$beta_col, "se=i" => \$se_col, "Z=i" => \$Z_col, "pval=i" => \$pval_col, "O
-R=i" => \$OR_col, "myN=i" => \$myN, "N=i" => \$N_col, "N1=i" => \$N1_col, "N2=i" => \$N2_col, "bim=s" => \$ref_file, "print-snps=s" => \$keep_file);
+GetOptions ("filein=s" => \$FILEIN, "fileout=s" => \$FILEOUT, "chr=i" => \$chr_col, "pos=i" => \$pos_col, "rs=i" => \$rs_col, "A1=i" => \$A1_col, "A2=i" => \$A2_col, "beta=i" => \$beta_col, "se=i" => \$se_col, "Z=i" => \$Z_col, "pval=i" => \$pval_col, "OR=i" => \$OR_col, "myN=i" => \$myN, "N=i" => \$N_col, "N1=i" => \$N1_col, "N2=i" => \$N2_col, "bim=s" => \$ref_file, "print-snps=s" => \$keep_file);
 
 printf("perl create_sumstats.pl\n");
 printf("     --filein $FILEIN\n");
