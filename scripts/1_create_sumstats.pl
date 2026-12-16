@@ -4,7 +4,8 @@ use FindBin qw($RealBin);
 
 $beta_col=""; $se_col=""; $Z_col=""; $pval_col=""; $OR_col=""; $myN=0; $N_col="";
 
-GetOptions ("filein=s" => \$FILEIN, "fileout=s" => \$FILEOUT, "chr=i" => \$chr_col, "pos=i" => \$pos_col, "rs=i" => \$rs_col, "A1=i" => \$A1_col, "A2=i" => \$A2_col, "beta=i" => \$beta_col, "se=i" => \$se_col, "Z=i" => \$Z_col, "pval=i" => \$pval_col, "OR=i" => \$OR_col, "myN=i" => \$myN, "N=i" => \$N_col, "N1=i" => \$N1_col, "N2=i" => \$N2_col, "hg=i" => \$hg);
+GetOptions ("filein=s" => \$FILEIN, "fileout=s" => \$FILEOUT, "chr=i" => \$chr_col, "pos=i" => \$pos_col, "rs=i" => \$rs_col, "A1=i" => \$A1_col, "A2=i" => \$A2_col, "beta=i" => \$beta_col, "se=i" => \$se_col, "Z=i" => \$Z_col, "pval=i" => \$pval_col, "O
+R=i" => \$OR_col, "myN=i" => \$myN, "N=i" => \$N_col, "N1=i" => \$N1_col, "N2=i" => \$N2_col, "bim=s" => \$ref_file, "print-snps=s" => \$keep_file);
 
 printf("perl create_sumstats.pl\n");
 printf("     --filein $FILEIN\n");
@@ -38,23 +39,22 @@ printf("     --N $N_col\n");
 printf("     --N1 $N1_col\n");
 printf("     --N2 $N2_col\n");
 }
-printf("     --hg $hg\n");
+printf("     --bim $ref_file\n");
+printf("     --print-snps $keep_file\n");
 
 ##1) Check SNPs in bim + weight
-print "\nRead HM3 SNPs\n";
+print "\nRead SNPs to keep in $keep_file.\n";
 #weight
-open(IN,"$RealBin/../data/w_hm3.txt" ) || die ;
+open(IN,"$keep_file" ) || die ;
 while (<IN>) {
     chomp $_; @line=split;
     $rsin{$line[0]}=1;
 }
 close IN;
 #bim
-if ($hg==19){$ref_file="$RealBin/../data/1000G_EUR_Phase3/plink_files/1000G.EUR.QC"}
-if ($hg==38){$ref_file="$RealBin/../data/1000G_EUR_Phase3_hg38/plink_files/1000G.EUR.hg38"}
-print "Read SNP info in bim files\n";
-for (my $chr = 1; $chr <= 22; $chr++) { 
-    open(IN,"$ref_file.$chr.bim" ) || die ;
+print "Read SNP info in ${ref_file}*.bim\n";
+for (my $chr = 1; $chr <= 22; $chr++) {
+    open(IN,"$ref_file$chr.bim" ) || die ;
 	while (<IN>) {
 		chomp $_; @line=split;
         $alleles = "$line[4]$line[5]";
@@ -103,7 +103,7 @@ open(IN,"$FILEIN" ) || die ;
                 if ($OR_col!=""){ if ($line[$OR_col-1]<1){  $thisZ = -1 *$thisZ } }
             }
             if (($beta_col!="") && ($line[$se_col-1]!=0)){
-                printf OUT "$thisSNP	$thisA1	$thisA2	$thisN	$thisZ\n";    
+                printf OUT "$thisSNP	$thisA1	$thisA2	$thisN	$thisZ\n";
             }
         }
     } else {
@@ -129,10 +129,10 @@ open(IN,"$FILEIN" ) || die ;
                 if ($OR_col!=""){ if ($line[$OR_col-1]<1){  $thisZ = -1 *$thisZ } }
             }
             #if (($beta_col!="") && ($line[$se_col-1]!=0)){
-                printf OUT "$thisSNP	$thisA1	$thisA2	$thisN	$thisZ\n";    
+                printf OUT "$thisSNP	$thisA1	$thisA2	$thisN	$thisZ\n";
             #}
         }
-    } 
+    }
 }
 close IN;
 close OUT;
